@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Daily Board 2027 - Pizarra Diaria de Inglés</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka y Nunito con respaldos locales amigables -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', '"Comic Sans MS"', '"Trebuchet MS"', 'sans-serif'],
+            body: ['"Nunito"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            skyplay: '#38BDF8',
+            sunshine: '#FACC15',
+            meadow: '#22C55E',
+            coralplay: '#FB7185',
+            lavenderplay: '#A78BFA',
+          },
+          boxShadow: {
+            'playful': '0 10px 25px -5px rgba(56, 189, 248, 0.18), 0 8px 10px -6px rgba(250, 204, 21, 0.15)',
+            'card-3d': '0 6px 0px rgba(0, 0, 0, 0.08)',
+            'btn-3d': '0 4px 0px rgba(0, 0, 0, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background-color: #FFFDF7;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 25%),
+        radial-gradient(circle at 88% 10%, rgba(250, 204, 21, 0.18) 0%, transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(34, 197, 94, 0.12) 0%, transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(251, 113, 133, 0.10) 0%, transparent 25%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-kid {
+      font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+    }
+
+    .btn-bounce {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+    .btn-bounce:hover {
+      transform: translateY(-2px);
+    }
+    .btn-bounce:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0px rgba(0, 0, 0, 0.15);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+    .speaking-pulse {
+      animation: pulseRing 1.2s infinite;
+    }
+
+    /* Estilos de pizarra con borde punteado infantil */
+    .chalkboard-frame {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+      border: 4px solid #38BDF8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 selection:bg-yellow-200 selection:text-slate-900">
+
+  <!-- Toast / Notificación flotante (reemplazo amigable de alert) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border-2 border-yellow-300">
+      <span id="toast-icon" class="text-2xl">✨</span>
+      <p id="toast-message" class="font-bold text-sm sm:text-base"></p>
+    </div>
+  </div>
+
+  <!-- MODAL MODO PROYECTOR / PIZARRA GIGANTE -->
+  <div id="projector-modal" class="fixed inset-0 z-50 hidden bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 p-3 sm:p-6 md:p-10 flex flex-col justify-between overflow-y-auto">
+    <!-- Barra superior del proyector -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white/20 backdrop-blur-md rounded-3xl px-4 sm:px-6 py-3 text-white border border-white/30">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl">☀️</span>
+        <div>
+          <span class="font-kid font-bold text-lg sm:text-xl tracking-wide">English Daily Board 2027</span>
+          <span id="proj-week-badge" class="ml-2 inline-block bg-yellow-300 text-slate-900 text-xs sm:text-sm font-extrabold px-3 py-0.5 rounded-full">Semana #1</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="navigateClassDay(-1)" class="btn-bounce bg-white/90 hover:bg-white text-slate-800 font-bold px-3 sm:px-4 py-2 rounded-2xl text-sm sm:text-base shadow">
+          ⬅️ Anterior
+        </button>
+        <button onclick="navigateClassDay(1)" class="btn-bounce bg-white/90 hover:bg-white text-slate-800 font-bold px-3 sm:px-4 py-2 rounded-2xl text-sm sm:text-base shadow">
+          Siguiente ➡️
+        </button>
+        <button onclick="toggleProjectorMode(false)" class="btn-bounce bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-4 sm:px-5 py-2 rounded-2xl text-sm sm:text-base shadow-lg border-2 border-white">
+          ✖️ Salir de Pizarra
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenido central gigante para los niños -->
+    <div class="my-auto py-4 sm:py-6 max-w-6xl w-full mx-auto">
+      <div class="bg-[#FFFDF7] rounded-[2.5rem] p-6 sm:p-10 md:p-12 shadow-2xl border-8 border-yellow-300 text-center relative overflow-hidden">
+        <!-- Decoraciones SVG esquina -->
+        <div class="hidden sm:block absolute top-4 left-5 text-4xl animate-float">🌈</div>
+        <div class="hidden sm:block absolute top-4 right-5 text-4xl animate-float" style="animation-delay: 1s;">⭐</div>
+        <div class="hidden sm:block absolute bottom-4 left-6 text-4xl">📚</div>
+        <div class="hidden sm:block absolute bottom-4 right-6 text-4xl">🍎</div>
+
+        <p class="inline-block bg-sky-100 text-sky-800 font-extrabold uppercase tracking-widest text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3">
+          📅 Today's Date · La Fecha de Hoy
+        </p>
+
+        <!-- Fecha en Inglés Gigante -->
+        <h2 id="proj-english-date" class="font-kid font-bold text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-sky-700 leading-tight mb-2">
+          Monday, January 25th, 2027
+        </h2>
+
+        <!-- Fecha en Español -->
+        <p id="proj-spanish-date" class="text-lg sm:text-2xl font-bold text-slate-500 mb-6">
+          Lunes, 25 de enero de 2027
+        </p>
+
+        <!-- Separador Arcoíris -->
+        <div class="h-2.5 w-48 sm:w-72 mx-auto rounded-full bg-gradient-to-r from-rose-400 via-yellow-400 to-emerald-400 mb-7"></div>
+
+        <!-- Frase Motivacional Gigante -->
+        <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-emerald-50 border-4 border-dashed border-amber-300 rounded-3xl p-6 sm:p-8 md:p-10 mb-7">
+          <div id="proj-quote-emoji" class="text-5xl sm:text-6xl mb-3">🌟</div>
+          <p id="proj-english-quote" class="font-kid font-bold text-2xl sm:text-4xl md:text-5xl text-slate-800 leading-snug mb-4">
+            "You are smart, brave, and kind!"
+          </p>
+          <p id="proj-spanish-quote" class="text-lg sm:text-2xl md:text-3xl font-extrabold text-emerald-700">
+            "¡Eres inteligente, valiente y amable!"
+          </p>
+        </div>
+
+        <!-- Botones de Audio Gigantes -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button onclick="speakCurrentDate()" class="btn-bounce bg-sky-500 hover:bg-sky-600 text-white font-kid font-semibold text-lg sm:text-2xl px-6 sm:px-8 py-4 rounded-3xl shadow-btn-3d flex items-center gap-3">
+            <span>🔊</span> Escuchar Fecha
+          </button>
+          <button onclick="speakCurrentQuote()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-kid font-semibold text-lg sm:text-2xl px-6 sm:px-8 py-4 rounded-3xl shadow-btn-3d flex items-center gap-3">
+            <span>🔊</span> Escuchar Mensaje
+          </button>
+          <button onclick="pickRandomQuote()" class="btn-bounce bg-amber-400 hover:bg-amber-500 text-slate-900 font-kid font-semibold text-lg sm:text-2xl px-6 py-4 rounded-3xl shadow-btn-3d flex items-center gap-2">
+            <span>🎲</span> Otra frase
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center text-white/90 text-xs sm:text-sm font-semibold">
+      Consejo para la profe: Pide a los niños repetir en voz alta después de escuchar el audio 👧🏽👦🏻🎤
+    </div>
+  </div>
+
+  <!-- ENCABEZADO PRINCIPAL DE LA APLICACIÓN -->
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-3">
+    <div class="bg-white rounded-[2rem] p-4 sm:p-6 shadow-playful border-4 border-sky-200 flex flex-col lg:flex-row items-center justify-between gap-4 relative overflow-hidden">
+      <!-- Ilustración SVG Sol + Arcoíris -->
+      <div class="flex items-center gap-4 z-10">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 bg-amber-100 rounded-3xl flex items-center justify-center border-2 border-amber-300 shadow-inner animate-float">
+          <!-- SVG Sol Sonriente Escolar -->
+          <svg viewBox="0 0 100 100" class="w-14 h-14">
+            <g stroke="#F59E0B" stroke-width="6" stroke-linecap="round">
+              <line x1="50" y1="6" x2="50" y2="18" />
+              <line x1="50" y1="82" x2="50" y2="94" />
+              <line x1="6" y1="50" x2="18" y2="50" />
+              <line x1="82" y1="50" x2="94" y2="50" />
+              <line x1="19" y1="19" x2="28" y2="28" />
+              <line x1="72" y1="72" x2="81" y2="81" />
+              <line x1="81" y1="19" x2="72" y2="28" />
+              <line x1="28" y1="72" x2="19" y2="81" />
+            </g>
+            <circle cx="50" cy="50" r="26" fill="#FACC15" stroke="#F59E0B" stroke-width="4" />
+            <circle cx="41" cy="45" r="3.5" fill="#1E293B" />
+            <circle cx="59" cy="45" r="3.5" fill="#1E293B" />
+            <circle cx="35" cy="53" r="3.5" fill="#FB7185" opacity="0.7" />
+            <circle cx="65" cy="53" r="3.5" fill="#FB7185" opacity="0.7" />
+            <path d="M 40 55 Q 50 65 60 55" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full border border-emerald-300">
+              🇨🇴 Primaria Rural · Año Escolar 2027
+            </span>
+            <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full border border-amber-300">
+              📴 Funciona Offline
+            </span>
+          </div>
+          <h1 class="font-kid font-bold text-2xl sm:text-3xl md:text-4xl text-slate-800 mt-1 leading-tight">
+            English Daily Board <span class="text-sky-500">2027</span>
+          </h1>
+          <p class="text-slate-600 font-semibold text-sm sm:text-base">
+            Pizarra Diaria de Inglés · Fechas y mensajes motivacionales para el aula
+          </p>
+        </div>
+      </div>
+
+      <!-- Controles rápidos superiores -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 z-10">
+        <button onclick="goToStartOrToday()" class="btn-bounce bg-amber-300 hover:bg-amber-400 text-slate-900 font-extrabold px-4 py-2.5 rounded-2xl shadow-btn-3d text-sm flex items-center gap-2 border-2 border-amber-400">
+          <span>⭐</span> <span id="btn-today-label">Ir al inicio de clases 2027</span>
+        </button>
+        <button onclick="toggleProjectorMode(true)" class="btn-bounce bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-4 py-2.5 rounded-2xl shadow-btn-3d text-sm flex items-center gap-2 border-2 border-indigo-400">
+          <span>🖥️</span> Modo Proyector / Pizarra
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-12 space-y-8">
+
+    <!-- SECCIÓN 1: PIZARRA DEL DÍA (TARJETA PRINCIPAL DESTACADA) -->
+    <section aria-label="Pizarra del día" class="chalkboard-frame rounded-[2.25rem] p-5 sm:p-8 shadow-playful relative overflow-hidden">
+      <!-- Barra de navegación de fecha -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 mb-6 border-b-2 border-dashed border-sky-200">
+        <div class="flex items-center gap-2 w-full md:w-auto justify-between md:justify-start">
+          <button onclick="navigateClassDay(-1)" class="btn-bounce bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold px-4 py-3 rounded-2xl text-sm sm:text-base flex items-center gap-1.5 border-2 border-sky-300">
+            <span>⬅️</span> Día anterior
+          </button>
+
+          <button onclick="navigateClassDay(1)" class="btn-bounce bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold px-4 py-3 rounded-2xl text-sm sm:text-base flex items-center gap-1.5 border-2 border-sky-300">
+            Siguiente día <span>➡️</span>
+          </button>
+        </div>
+
+        <!-- Selector rápido de Mes y Día -->
+        <div class="flex flex-wrap items-center justify-center gap-2 bg-white px-4 py-2 rounded-2xl border-2 border-slate-200 shadow-sm w-full md:w-auto">
+          <label for="month-select" class="text-xs font-extrabold uppercase text-slate-500">Ir a fecha:</label>
+          <select id="month-select" onchange="handleQuickMonthChange()" class="bg-sky-50 font-bold text-slate-800 rounded-xl px-3 py-1.5 border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm">
+            <option value="0">Enero 2027</option>
+            <option value="1">Febrero 2027</option>
+            <option value="2">Marzo 2027</option>
+            <option value="3">Abril 2027</option>
+            <option value="4">Mayo 2027</option>
+            <option value="5">Junio 2027</option>
+            <option value="6">Julio 2027</option>
+            <option value="7">Agosto 2027</option>
+            <option value="8">Septiembre 2027</option>
+            <option value="9">Octubre 2027</option>
+            <option value="10">Noviembre 2027</option>
+            <option value="11">Diciembre 2027</option>
+          </select>
+          <select id="day-select" onchange="handleQuickDayChange()" class="bg-sky-50 font-bold text-slate-800 rounded-xl px-3 py-1.5 border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm">
+          </select>
+        </div>
+
+        <!-- Selector de formato de fecha (Completo vs Corto) -->
+        <div class="flex items-center bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+          <button id="btn-format-full" onclick="setDateFormat('full')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-500 text-white shadow">
+            Formato Completo
+          </button>
+          <button id="btn-format-short" onclick="setDateFormat('short')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:text-slate-900">
+            Formato Corto
+          </button>
+        </div>
+      </div>
+
+      <!-- BANNER DE ESTADO DEL DÍA (Clase regular, Festivo, Receso, Fin de semana) -->
+      <div id="day-status-banner" class="mb-5 flex flex-wrap items-center justify-center gap-2 text-center">
+        <!-- Se llena dinámicamente -->
+      </div>
+
+      <!-- TARJETA CENTRAL DE FECHA EN INGLÉS -->
+      <div class="text-center max-w-4xl mx-auto mb-8">
+        <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full border border-amber-300 mb-3">
+          <span>✏️</span> DATE FOR THE BOARD · FECHA PARA EL TABLERO
+        </div>
+
+        <!-- Fecha Principal en Inglés -->
+        <h2 id="board-english-date" class="font-kid font-bold text-3xl sm:text-5xl md:text-6xl text-sky-700 tracking-tight leading-tight my-2 drop-shadow-sm">
+          Monday, January 25th, 2027
+        </h2>
+
+        <!-- Sub-formato alternativo pequeño -->
+        <p id="board-alt-format" class="text-sm sm:text-base font-bold text-sky-600/80 mb-2">
+          Tablero corto: Monday, Jan 25, 2027
+        </p>
+
+        <!-- Traducción y Semana Académica en Español -->
+        <p id="board-spanish-context" class="text-base sm:text-xl font-extrabold text-slate-600 bg-white/80 inline-block px-5 py-2 rounded-2xl border border-slate-200">
+          Lunes, 25 de enero de 2027 · Semana Académica #1
+        </p>
+
+        <!-- Botón de Audio de la Fecha -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-speak-date" onclick="speakCurrentDate()" class="btn-bounce bg-sky-500 hover:bg-sky-600 text-white font-kid font-semibold text-base sm:text-lg px-6 py-3 rounded-2xl shadow-btn-3d flex items-center gap-2.5 border-2 border-sky-400">
+            <span class="text-xl">🔊</span> Escuchar Fecha en Inglés
+          </button>
+          <button onclick="toggleSlowSpeech()" id="btn-speech-speed" class="btn-bounce bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl border-2 border-slate-200 flex items-center gap-1.5" title="Cambiar velocidad de voz">
+            <span>🐢</span> Velocidad: <strong id="speed-label" class="text-sky-600">Pausada (Primaria)</strong>
+          </button>
+        </div>
+
+        <!-- Selector de Voz Femenina / Disponible en el Dispositivo -->
+        <div class="mt-4 max-w-2xl mx-auto bg-white/90 border-2 border-sky-200 rounded-2xl p-3 sm:px-4 shadow-sm">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+            <label for="voice-select" class="text-xs font-extrabold text-sky-900 flex items-center gap-1.5 whitespace-nowrap">
+              <span>👩‍🏫</span> Voz en inglés:
+            </label>
+            <select id="voice-select" onchange="handleVoiceSelectionChange()" class="w-full sm:flex-1 bg-sky-50 font-bold text-slate-800 rounded-xl px-3 py-2 border border-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-400 text-xs sm:text-sm truncate">
+              <option value="">Cargando voces del dispositivo...</option>
+            </select>
+            <button type="button" onclick="testSelectedVoice()" class="btn-bounce w-full sm:w-auto bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <span>🔊</span> Probar voz
+            </button>
+          </div>
+          <!-- Aviso discreto solo visible si no se detectan voces en inglés -->
+          <div id="no-english-voice-warning" class="hidden mt-2.5 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 text-left text-xs text-amber-900 font-semibold flex items-start gap-2">
+            <span class="text-base leading-none">💡</span>
+            <span>
+              Este dispositivo no reportó voces en inglés instaladas. Para una mejor pronunciación, abre esta página en <strong>Google Chrome</strong> o <strong>Microsoft Edge</strong>, o descarga el paquete <em>Inglés (Estados Unidos)</em> en los ajustes de voz de tu celular.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA DEL MENSAJE MOTIVACIONAL DEL DÍA -->
+      <div class="max-w-4xl mx-auto bg-gradient-to-br from-amber-50 via-yellow-50 to-emerald-50 rounded-[2rem] p-6 sm:p-8 border-4 border-amber-300 shadow-card-3d relative">
+        <!-- Insignia del número de frase -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="inline-flex items-center gap-1.5 bg-white text-amber-800 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-amber-300 shadow-sm">
+            <span>💡</span> Daily Motivational Message · Mensaje del Día
+          </span>
+          <span id="quote-number-badge" class="text-xs font-extrabold text-slate-500 bg-white/80 px-3 py-1 rounded-full border border-slate-200">
+            Frase #1 de 210
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+          <!-- Ícono/Emoji temático grande -->
+          <div id="board-quote-emoji" class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 bg-white rounded-3xl flex items-center justify-center text-5xl sm:text-6xl shadow-md border-2 border-amber-200">
+            🌟
+          </div>
+
+          <div class="flex-1 space-y-2">
+            <!-- Frase en Inglés -->
+            <p id="board-english-quote" class="font-kid font-bold text-2xl sm:text-3xl md:text-4xl text-slate-800 leading-snug">
+              "You are smart, brave, and kind!"
+            </p>
+            <!-- Traducción natural en Español -->
+            <p id="board-spanish-quote" class="text-base sm:text-xl font-extrabold text-emerald-700 flex items-center justify-center sm:justify-start gap-2">
+              <span>🇨🇴</span>
+              <span>"¡Eres inteligente, valiente y amable!"</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Botones de Acción del Mensaje -->
+        <div class="mt-6 pt-5 border-t-2 border-amber-200/70 flex flex-wrap items-center justify-center sm:justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button onclick="speakCurrentQuote()" class="btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white font-kid font-semibold text-base sm:text-lg px-5 py-3 rounded-2xl shadow-btn-3d flex items-center gap-2 border-2 border-emerald-400">
+              <span class="text-xl">🔊</span> Escuchar Mensaje
+            </button>
+            <button onclick="pickRandomQuote()" class="btn-bounce bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-sm sm:text-base px-4 py-3 rounded-2xl shadow-btn-3d flex items-center gap-2 border-2 border-amber-500">
+              <span>🎲</span> Otra frase
+            </button>
+          </div>
+
+          <button onclick="copyBoardText()" class="btn-bounce bg-white hover:bg-sky-50 text-sky-800 font-extrabold text-sm sm:text-base px-4 py-3 rounded-2xl border-2 border-sky-300 shadow-sm flex items-center gap-2">
+            <span>📋</span> Copiar para tablero / WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CALENDARIO ESCOLAR 2027 INTERACTIVO + VOCABULARIO RÁPIDO -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- CALENDARIO ESCOLAR 2027 (8 columnas en desktop) -->
+      <section aria-label="Calendario Escolar 2027" class="lg:col-span-8 bg-white rounded-[2.25rem] p-5 sm:p-7 shadow-playful border-4 border-emerald-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="font-kid font-bold text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
+              <span>🗓️</span> Calendario Escolar 2027
+            </h2>
+            <p class="text-sm font-semibold text-slate-500">
+              Haz clic en cualquier día para proyectarlo en la Pizarra del Día
+            </p>
+          </div>
+
+          <!-- Interruptor / Filtro Calendario Oficial Colombia vs Lunes a Viernes -->
+          <div class="bg-emerald-50 p-1.5 rounded-2xl border-2 border-emerald-200 flex flex-col xs:flex-row gap-1">
+            <button id="mode-colombia-btn" onclick="setCalendarMode('colombia')" class="px-3 py-2 rounded-xl text-xs font-extrabold transition bg-emerald-600 text-white shadow">
+              🇨🇴 Oficial Colombia 2027
+            </button>
+            <button id="mode-allweekdays-btn" onclick="setCalendarMode('weekdays')" class="px-3 py-2 rounded-xl text-xs font-extrabold transition text-emerald-900 hover:bg-emerald-100">
+              📚 Todos Lun–Vie 2027
+            </button>
+          </div>
+        </div>
+
+        <!-- Explicación del modo activo -->
+        <div id="calendar-mode-info" class="bg-sky-50 border border-sky-200 rounded-2xl px-4 py-2.5 mb-5 text-xs sm:text-sm text-sky-900 font-semibold flex items-center gap-2">
+          <span>ℹ️</span>
+          <span>Mostrando las <strong>40 semanas lectivas</strong> (Calendario A Colombia: 25 ene – 26 nov) con recesos y festivos oficiales.</span>
+        </div>
+
+        <!-- Pestañas rápidas de Meses -->
+        <div id="month-tabs" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5 mb-5">
+          <!-- Se generan por JS -->
+        </div>
+
+        <!-- Encabezado del mes visible en calendario -->
+        <div class="flex items-center justify-between bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-5 py-3 rounded-2xl mb-3 shadow">
+          <button onclick="changeCalendarMonth(-1)" class="btn-bounce bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-xl font-bold text-sm">
+            ◀ Mes ant.
+          </button>
+          <div class="text-center">
+            <h3 id="cal-month-title" class="font-kid font-bold text-xl sm:text-2xl">
+              Enero 2027 · January 2027
+            </h3>
+          </div>
+          <button onclick="changeCalendarMonth(1)" class="btn-bounce bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-xl font-bold text-sm">
+            Mes sig. ▶
+          </button>
+        </div>
+
+        <!-- Días de la semana (Encabezados) -->
+        <div class="grid grid-cols-7 gap-1.5 text-center mb-2">
+          <div class="bg-sky-100 text-sky-900 font-extrabold text-xs sm:text-sm py-2 rounded-xl">Lun<br><span class="text-[11px] font-bold text-sky-700">Mon</span></div>
+          <div class="bg-sky-100 text-sky-900 font-extrabold text-xs sm:text-sm py-2 rounded-xl">Mar<br><span class="text-[11px] font-bold text-sky-700">Tue</span></div>
+          <div class="bg-sky-100 text-sky-900 font-extrabold text-xs sm:text-sm py-2 rounded-xl">Mié<br><span class="text-[11px] font-bold text-sky-700">Wed</span></div>
+          <div class="bg-sky-100 text-sky-900 font-extrabold text-xs sm:text-sm py-2 rounded-xl">Jue<br><span class="text-[11px] font-bold text-sky-700">Thu</span></div>
+          <div class="bg-sky-100 text-sky-900 font-extrabold text-xs sm:text-sm py-2 rounded-xl">Vie<br><span class="text-[11px] font-bold text-sky-700">Fri</span></div>
+          <div class="bg-slate-100 text-slate-500 font-extrabold text-xs sm:text-sm py-2 rounded-xl">Sáb<br><span class="text-[11px] font-bold">Sat</span></div>
+          <div class="bg-slate-100 text-slate-500 font-extrabold text-xs sm:text-sm py-2 rounded-xl">Dom<br><span class="text-[11px] font-bold">Sun</span></div>
+        </div>
+
+        <!-- Cuadrícula de días del mes -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+          <!-- Se renderiza dinámicamente -->
+        </div>
+
+        <!-- Leyenda de colores del calendario -->
+        <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs font-bold text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-md bg-emerald-100 border-2 border-emerald-400 inline-block"></span> Día de Clase
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-md bg-sky-500 border-2 border-sky-700 inline-block"></span> Día Seleccionado
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-md bg-rose-100 border-2 border-rose-400 inline-block"></span> Festivo Colombia
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-md bg-amber-100 border-2 border-amber-300 inline-block"></span> Receso / Vacaciones
+          </div>
+        </div>
+
+        <!-- Resumen de Hitos del Calendario Escolar Colombia 2027 -->
+        <details class="mt-5 bg-slate-50 rounded-2xl border border-slate-200 p-4">
+          <summary class="font-extrabold text-sm text-slate-700 cursor-pointer flex items-center justify-between">
+            <span>📌 Ver fechas clave y festivos de Colombia 2027 (Calendario A)</span>
+            <span class="text-sky-600 text-xs">Clic para desplegar ▼</span>
+          </summary>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+            <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+              <p class="font-extrabold text-emerald-700">🏫 Periodos y Recesos 2027:</p>
+              <p>• <strong>Inicio de clases:</strong> Lunes 25 de enero</p>
+              <p>• <strong>Semana Santa:</strong> 22 al 28 de marzo</p>
+              <p>• <strong>Fin 1er Semestre:</strong> Viernes 18 de junio (cierre 20 jun)</p>
+              <p>• <strong>Vacaciones mitad de año:</strong> 21 junio al 4 julio</p>
+              <p>• <strong>Receso de octubre:</strong> 11 al 17 de octubre</p>
+              <p>• <strong>Fin de clases:</strong> Viernes 26 de noviembre</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+              <p class="font-extrabold text-rose-600">🎉 Festivos en periodo escolar 2027:</p>
+              <p>• <strong>Mar 22:</strong> Saint Joseph's Day (San José)</p>
+              <p>• <strong>Mar 25–26:</strong> Holy Thursday & Good Friday</p>
+              <p>• <strong>May 10:</strong> Ascension Day (Ascensión)</p>
+              <p>• <strong>May 31:</strong> Corpus Christi</p>
+              <p>• <strong>Jun 7:</strong> Sacred Heart (Sagrado Corazón)</p>
+              <p>• <strong>Jul 5:</strong> Saint Peter & Paul (San Pedro y San Pablo)</p>
+              <p>• <strong>Jul 20:</strong> Independence Day (Independencia)</p>
+              <p>• <strong>Ago 16:</strong> Assumption Day (Asunción)</p>
+              <p>• <strong>Oct 18:</strong> Columbus Day (Día de la Raza)</p>
+              <p>• <strong>Nov 1:</strong> All Saints' Day (Todos los Santos)</p>
+              <p>• <strong>Nov 15:</strong> Cartagena Independence</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- TARJETA LATERAL: VOCABULARIO RÁPIDO DEL DÍA PARA LA DOCENTE (4 columnas) -->
+      <aside aria-label="Vocabulario rápido para el aula" class="lg:col-span-4 space-y-6">
+        <!-- Días de la semana -->
+        <div class="bg-white rounded-[2.25rem] p-5 sm:p-6 shadow-playful border-4 border-amber-200">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-2xl">🗣️</span>
+            <div>
+              <h3 class="font-kid font-bold text-xl text-slate-800 leading-tight">
+                Vocabulario Rápido
+              </h3>
+              <p class="text-xs font-bold text-slate-500">Toca cualquier palabra para escucharla</p>
+            </div>
+          </div>
+
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full inline-block mb-2.5">
+            Days of the Week · Días
+          </h4>
+          <div id="vocab-days-list" class="space-y-1.5 mb-5">
+            <!-- Generado por JS -->
+          </div>
+
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full inline-block mb-2.5">
+            Months of the Year · Meses
+          </h4>
+          <div id="vocab-months-list" class="grid grid-cols-2 gap-1.5">
+            <!-- Generado por JS -->
+          </div>
+        </div>
+
+        <!-- Tarjeta de tip pedagógico para escuelas rurales -->
+        <div class="bg-gradient-to-br from-rose-50 to-orange-50 rounded-[2rem] p-5 border-4 border-rose-200 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="text-3xl">🍎</span>
+            <h3 class="font-kid font-bold text-lg text-rose-900">Rutina de 3 Minutos</h3>
+          </div>
+          <ol class="text-xs sm:text-sm text-slate-700 font-semibold space-y-2 list-decimal list-inside">
+            <li>Escribe o proyecta la <strong>fecha en inglés</strong> al iniciar la jornada.</li>
+            <li>Presiona <strong>🔊 Escuchar Fecha</strong> y pídeles repetir en coro.</li>
+            <li>Lean juntos la <strong>frase motivacional</strong> y reflexionen en español sobre su significado.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="text-center py-6 px-4 text-slate-500 text-xs sm:text-sm font-bold border-t border-slate-200/70 bg-white/60">
+    <p>☀️ English Daily Board 2027 · Diseñado con cariño para las docentes y niños de las escuelas rurales de primaria 🌻</p>
+  </footer>
+
+  <!-- LÓGICA COMPLETA EN JAVASCRIPT AUTOCONTENIDO -->
+  <script>
+    // =========================================================================
+    // 1. BANCO DE 215 FRASES MOTIVACIONALES PARA PRIMARIA (INGLÉS + ESPAÑOL)
+    //    Más de 200 frases únicas para cubrir todo el año escolar 2027 sin repetir
+    // =========================================================================
+    const MOTIVATIONAL_QUOTES = [
+      { en: "You are smart, brave, and kind!", es: "¡Eres inteligente, valiente y amable!", emoji: "🌟" },
+      { en: "Today is a great day to learn something new!", es: "¡Hoy es un gran día para aprender algo nuevo!", emoji: "🚀" },
+      { en: "Mistakes help our brains grow!", es: "¡Los errores ayudan a crecer nuestro cerebro!", emoji: "🧠" },
+      { en: "Your smile makes our classroom shine!", es: "¡Tu sonrisa hace brillar nuestro salón!", emoji: "☀️" },
+      { en: "Be kind to everyone you meet today!", es: "¡Sé amable con todos los que encuentres hoy!", emoji: "💛" },
+      { en: "You can do hard things if you try!", es: "¡Puedes lograr cosas difíciles si lo intentas!", emoji: "💪" },
+      { en: "Reading opens doors to wonderful worlds!", es: "¡Leer abre puertas a mundos maravillosos!", emoji: "📚" },
+      { en: "Every small step counts on your journey!", es: "¡Cada pequeño paso cuenta en tu camino!", emoji: "👣" },
+      { en: "Believe in yourself and your superpowers!", es: "¡Cree en ti mismo y en tus superpoderes!", emoji: "🦸" },
+      { en: "Helping a friend makes your heart happy!", es: "¡Ayudar a un amigo hace feliz tu corazón!", emoji: "🤝" },
+      { en: "You are an amazing learner!", es: "¡Eres un estudiante maravilloso!", emoji: "🏆" },
+      { en: "Curious minds ask great questions!", es: "¡Las mentes curiosas hacen grandes preguntas!", emoji: "🔍" },
+      { en: "Never give up, keep trying your best!", es: "¡Nunca te rindas, sigue dando lo mejor de ti!", emoji: "🌈" },
+      { en: "Your voice and ideas are important!", es: "¡Tu voz y tus ideas son muy importantes!", emoji: "🎤" },
+      { en: "Good friends share and care!", es: "¡Los buenos amigos comparten y se cuidan!", emoji: "🧸" },
+      { en: "Today I will listen, learn, and shine!", es: "¡Hoy escucharé, aprenderé y brillaré!", emoji: "✨" },
+      { en: "Practice makes progress every single day!", es: "¡La práctica logra avances todos los días!", emoji: "📈" },
+      { en: "Be proud of how far you have come!", es: "¡Siéntete orgulloso de lo lejos que has llegado!", emoji: "🏅" },
+      { en: "A little kindness goes a long way!", es: "¡Un poco de amabilidad llega muy lejos!", emoji: "🌻" },
+      { en: "You are capable of amazing things!", es: "¡Eres capaz de lograr cosas increíbles!", emoji: "🎈" },
+      { en: "Shine bright like the morning sun!", es: "¡Brilla fuerte como el sol de la mañana!", emoji: "🌞" },
+      { en: "Learning together is better and more fun!", es: "¡Aprender juntos es mejor y más divertido!", emoji: "👫" },
+      { en: "Say 'I can' and watch yourself succeed!", es: "¡Di 'Yo puedo' y mírate triunfar!", emoji: "🎯" },
+      { en: "Your hard work will bloom like a flower!", es: "¡Tu esfuerzo florecerá como una linda flor!", emoji: "🌸" },
+      { en: "Be respectful, be honest, be you!", es: "¡Sé respetuoso, sé honesto, sé tú mismo!", emoji: "💎" },
+      { en: "Dream big and work hard every day!", es: "¡Sueña en grande y esfuérzate cada día!", emoji: "🌠" },
+      { en: "Thank you for making our school special!", es: "¡Gracias por hacer que nuestra escuela sea especial!", emoji: "🏫" },
+      { en: "Every day is a fresh start!", es: "¡Cada día es un nuevo comienzo!", emoji: "🌱" },
+      { en: "Listen with your ears and your heart!", es: "¡Escucha con tus oídos y con tu corazón!", emoji: "❤️" },
+      { en: "You bring joy to our classroom!", es: "¡Traes alegría a nuestro salón de clases!", emoji: "🎉" },
+      { en: "Take care of nature and our planet!", es: "¡Cuida la naturaleza y nuestro planeta!", emoji: "🌍" },
+      { en: "Words have power, use them with love!", es: "¡Las palabras tienen poder, úsalas con amor!", emoji: "💬" },
+      { en: "Be brave enough to try something new!", es: "¡Sé lo bastante valiente para intentar algo nuevo!", emoji: "🦁" },
+      { en: "Happiness grows when we share it!", es: "¡La felicidad crece cuando la compartimos!", emoji: "😊" },
+      { en: "You are unique and wonderful!", es: "¡Eres único y maravilloso!", emoji: "🦄" },
+      { en: "Keep smiling, it looks great on you!", es: "¡Sigue sonriendo, se te ve genial!", emoji: "😁" },
+      { en: "Teamwork makes the dream work!", es: "¡El trabajo en equipo hace realidad los sueños!", emoji: "🧩" },
+      { en: "Always do your best, even when nobody is looking!", es: "¡Da siempre lo mejor, incluso cuando nadie mira!", emoji: "⭐" },
+      { en: "Books are magic carpets for your imagination!", es: "¡Los libros son alfombras mágicas para tu imaginación!", emoji: "📖" },
+      { en: "Be patient with yourself as you learn!", es: "¡Ten paciencia contigo mismo mientras aprendes!", emoji: "🐢" },
+      { en: "Kind words cost nothing and mean everything!", es: "¡Las palabras amables no cuestan nada y valen todo!", emoji: "🌷" },
+      { en: "Today is full of wonderful possibilities!", es: "¡Hoy está lleno de maravillosas posibilidades!", emoji: "🎁" },
+      { en: "You are a star student!", es: "¡Eres un estudiante estrella!", emoji: "🌟" },
+      { en: "Good manners open every door!", es: "¡Los buenos modales abren todas las puertas!", emoji: "🚪" },
+      { en: "Stay curious and keep exploring!", es: "¡Mantente curioso y sigue explorando!", emoji: "🧭" },
+      { en: "Your effort today builds your tomorrow!", es: "¡Tu esfuerzo de hoy construye tu mañana!", emoji: "🏗️" },
+      { en: "Be the reason someone smiles today!", es: "¡Sé la razón por la que alguien sonría hoy!", emoji: "😄" },
+      { en: "Math and words are fun puzzles to solve!", es: "¡Los números y las palabras son acertijos divertidos!", emoji: "🎲" },
+      { en: "You have a bright future ahead of you!", es: "¡Tienes un futuro brillante por delante!", emoji: "🌅" },
+      { en: "Respect others and treat them like friends!", es: "¡Respeta a los demás y trátalos como amigos!", emoji: "🤗" },
+      { en: "Every question you ask makes you wiser!", es: "¡Cada pregunta que haces te vuelve más sabio!", emoji: "🦉" },
+      { en: "Believe you can and you are halfway there!", es: "¡Cree que puedes y ya estarás a mitad de camino!", emoji: "🛤️" },
+      { en: "Celebrate every small victory today!", es: "¡Celebra cada pequeña victoria hoy!", emoji: "🎊" },
+      { en: "Love learning, love growing!", es: "¡Ama aprender, ama crecer!", emoji: "🌳" },
+      { en: "You are stronger than you think!", es: "¡Eres más fuerte de lo que crees!", emoji: "🐘" },
+      { en: "A grateful heart is a happy heart!", es: "¡Un corazón agradecido es un corazón feliz!", emoji: "💖" },
+      { en: "Keep your face to the sunshine!", es: "¡Mantén tu rostro mirando hacia el sol!", emoji: "🌻" },
+      { en: "Sharing is caring!", es: "¡Compartir es demostrar cariño!", emoji: "🍎" },
+      { en: "Focus, try hard, and have fun!", es: "¡Concéntrate, esfuérzate y diviértete!", emoji: "🎨" },
+      { en: "You are important to our school family!", es: "¡Eres muy importante para nuestra familia escolar!", emoji: "🏡" },
+      { en: "Great things start with a single step!", es: "¡Las grandes cosas empiezan con un solo paso!", emoji: "👟" },
+      { en: "Be a helper in your home and school!", es: "¡Sé un ayudante en tu hogar y en tu escuela!", emoji: "🐝" },
+      { en: "Your creativity makes the world colorful!", es: "¡Tu creatividad llena de color el mundo!", emoji: "🖍️" },
+      { en: "Never stop dreaming and learning!", es: "¡Nunca dejes de soñar y de aprender!", emoji: "☁️" },
+      { en: "Kindness is a superpower we all have!", es: "¡La amabilidad es un superpoder que todos tenemos!", emoji: "⚡" },
+      { en: "Today I choose to be happy and helpful!", es: "¡Hoy elijo estar feliz y ser servicial!", emoji: "🌼" },
+      { en: "You can solve any problem step by step!", es: "¡Puedes resolver cualquier problema paso a paso!", emoji: "🔢" },
+      { en: "Speak English with confidence and joy!", es: "¡Habla inglés con confianza y alegría!", emoji: "🗣️" },
+      { en: "Every child is a different kind of flower!", es: "¡Cada niño es un tipo diferente de flor!", emoji: "🌺" },
+      { en: "Together we make this world a better place!", es: "¡Juntos hacemos de este mundo un lugar mejor!", emoji: "🌎" },
+      { en: "Be proud of trying your very best!", es: "¡Siéntete orgulloso de dar tu mayor esfuerzo!", emoji: "👏" },
+      { en: "Good things come to those who work hard!", es: "¡Las cosas buenas llegan a quienes se esfuerzan!", emoji: "🍀" },
+      { en: "Your brain is like a muscle: exercise it!", es: "¡Tu cerebro es como un músculo: ejercítalo!", emoji: "🏋️" },
+      { en: "Always say 'Please' and 'Thank you'!", es: "¡Di siempre 'Por favor' y 'Gracias'!", emoji: "🙏" },
+      { en: "Look for the good in every single day!", es: "¡Busca lo bueno en cada día!", emoji: "🔎" },
+      { en: "You are loved, valued, and respected!", es: "¡Eres querido, valorado y respetado!", emoji: "💝" },
+      { en: "Small acts of love make big changes!", es: "¡Los pequeños actos de amor hacen grandes cambios!", emoji: "🦋" },
+      { en: "Be truthful and honest in all you do!", es: "¡Sé sincero y honesto en todo lo que hagas!", emoji: "🕊️" },
+      { en: "Learning new words is like collecting treasures!", es: "¡Aprender palabras nuevas es como coleccionar tesoros!", emoji: "💎" },
+      { en: "Have courage and be kind!", es: "¡Ten valentía y sé amable!", emoji: "👑" },
+      { en: "You make our countryside school proud!", es: "¡Haces sentir orgullosa a nuestra escuela rural!", emoji: "🏞️" },
+      { en: "Stay positive, work hard, make it happen!", es: "¡Mantente positivo, esfuérzate y hazlo realidad!", emoji: "🔥" },
+      { en: "A good listener is a great friend!", es: "¡Quien sabe escuchar es un gran amigo!", emoji: "👂" },
+      { en: "Enjoy every moment of learning today!", es: "¡Disfruta cada momento de aprendizaje hoy!", emoji: "🎵" },
+      { en: "You are growing wiser every single day!", es: "¡Te vuelves más sabio cada día!", emoji: "🌲" },
+      { en: "Be gentle with animals, plants, and people!", es: "¡Sé amable con los animales, las plantas y las personas!", emoji: "🐇" },
+      { en: "Your ideas can change the world!", es: "¡Tus ideas pueden cambiar el mundo!", emoji: "💡" },
+      { en: "Keep going, you are doing great!", es: "¡Sigue adelante, lo estás haciendo genial!", emoji: "👍" },
+      { en: "Smile at someone who needs a friend!", es: "¡Sonríele a alguien que necesite un amigo!", emoji: "🙂" },
+      { en: "Hard work beats talent when talent doesn't work!", es: "¡El esfuerzo supera al talento cuando no se trabaja!", emoji: "🥇" },
+      { en: "Every morning brings new hope!", es: "¡Cada mañana trae una nueva esperanza!", emoji: "🌄" },
+      { en: "You are a bright light in our classroom!", es: "¡Eres una luz brillante en nuestro salón!", emoji: "🕯️" },
+      { en: "Ask for help when you need it, that is brave!", es: "¡Pide ayuda cuando la necesites, eso es de valientes!", emoji: "🆘" },
+      { en: "Celebrate your friends' successes too!", es: "¡Celebra también los logros de tus amigos!", emoji: "🥳" },
+      { en: "Water your dreams with daily effort!", es: "¡Riega tus sueños con esfuerzo diario!", emoji: "💧" },
+      { en: "Respect nature: keep our rivers and fields clean!", es: "¡Respeta la naturaleza: mantén limpios nuestros ríos y campos!", emoji: "🏞️" },
+      { en: "You are ready to do great things today!", es: "¡Estás listo para hacer grandes cosas hoy!", emoji: "🚦" },
+      { en: "Peace begins with a warm smile!", es: "¡La paz comienza con una cálida sonrisa!", emoji: "☮️" },
+      { en: "Don't compare yourself to others, just grow!", es: "¡No te compares con otros, simplemente crece!", emoji: "🌻" },
+      { en: "Writing your thoughts helps your mind shine!", es: "¡Escribir tus ideas ayuda a brillar tu mente!", emoji: "✏️" },
+      { en: "Be curious like an explorer!", es: "¡Sé curioso como un explorador!", emoji: "🔭" },
+      { en: "Every mistake is a lesson in disguise!", es: "¡Cada error es una lección disfrazada!", emoji: "🎓" },
+      { en: "You have the power to make today awesome!", es: "¡Tienes el poder de hacer que hoy sea genial!", emoji: "⚡" },
+      { en: "Kindness is contagious: pass it on!", es: "¡La amabilidad se contagia: pásala!", emoji: "💞" },
+      { en: "Take a deep breath and do your best!", es: "¡Respira profundo y haz tu mejor esfuerzo!", emoji: "🌬️" },
+      { en: "Good habits today create great adults tomorrow!", es: "¡Los buenos hábitos hoy crean grandes adultos mañana!", emoji: "🌱" },
+      { en: "You are a champion of kindness!", es: "¡Eres un campeón de la amabilidad!", emoji: "🏆" },
+      { en: "Love your family, your friends, and your land!", es: "¡Ama a tu familia, a tus amigos y a tu tierra!", emoji: "🏡" },
+      { en: "Imagination has no limits!", es: "¡La imaginación no tiene límites!", emoji: "🚀" },
+      { en: "Be a peacemaker on the playground!", es: "¡Sé un constructor de paz en el recreo!", emoji: "🕊️" },
+      { en: "Your best is always enough!", es: "¡Dar lo mejor de ti siempre es suficiente!", emoji: "🌟" },
+      { en: "Step by step, you will reach the top!", es: "¡Paso a paso llegarás hasta la cima!", emoji: "⛰️" },
+      { en: "Listen carefully and learn wonderfully!", es: "¡Escucha con atención y aprende maravillosamente!", emoji: "🎧" },
+      { en: "Thank you for being a wonderful student!", es: "¡Gracias por ser un estudiante maravilloso!", emoji: "💐" },
+      { en: "Let your curiosity lead the way!", es: "¡Deja que tu curiosidad guíe el camino!", emoji: "🗺️" },
+      { en: "Be proud of who you are!", es: "¡Siéntete orgulloso de quién eres!", emoji: "🦁" },
+      { en: "A little progress each day adds up to big results!", es: "¡Un pequeño avance cada día suma grandes resultados!", emoji: "🧱" },
+      { en: "Help someone smile today!", es: "¡Ayuda a alguien a sonreír hoy!", emoji: "😊" },
+      { en: "You are a treasure to your family and school!", es: "¡Eres un tesoro para tu familia y tu escuela!", emoji: "👑" },
+      { en: "Keep calm, stay focused, and shine!", es: "¡Mantén la calma, concéntrate y brilla!", emoji: "✨" },
+      { en: "Honesty is always the best policy!", es: "¡La honestidad es siempre el mejor camino!", emoji: "🧭" },
+      { en: "Today is a gift, enjoy learning!", es: "¡Hoy es un regalo, disfruta aprendiendo!", emoji: "🎀" },
+      { en: "You can learn anything with patience!", es: "¡Puedes aprender cualquier cosa con paciencia!", emoji: "⏳" },
+      { en: "Be a ray of sunshine on cloudy days!", es: "¡Sé un rayo de sol en los días nublados!", emoji: "⛅" },
+      { en: "Working together makes hard tasks easy!", es: "¡Trabajar juntos hace fáciles las tareas difíciles!", emoji: "🤲" },
+      { en: "Your heart is full of goodness!", es: "¡Tu corazón está lleno de bondad!", emoji: "💗" },
+      { en: "Read a book, grow your mind!", es: "¡Lee un libro, haz crecer tu mente!", emoji: "📘" },
+      { en: "Never be afraid to try again!", es: "¡Nunca tengas miedo de volver a intentarlo!", emoji: "🔄" },
+      { en: "You make learning fun for everyone!", es: "¡Haces que aprender sea divertido para todos!", emoji: "🎪" },
+      { en: "Gratitude turns what we have into enough!", es: "¡La gratitud convierte lo que tenemos en suficiente!", emoji: "🌾" },
+      { en: "Be brave, be curious, be kind!", es: "¡Sé valiente, sé curioso, sé amable!", emoji: "🦊" },
+      { en: "Every single child matters here!", es: "¡Cada niño y niña importa aquí!", emoji: "🌈" },
+      { en: "Your smile is the prettiest thing you can wear!", es: "¡Tu sonrisa es lo más lindo que puedes llevar puesto!", emoji: "😄" },
+      { en: "Think positive thoughts and happy things will grow!", es: "¡Piensa cosas positivas y crecerán cosas felices!", emoji: "🌷" },
+      { en: "Be careful with nature, it is our home!", es: "¡Cuida la naturaleza, es nuestro hogar!", emoji: "🌿" },
+      { en: "You are a problem solver!", es: "¡Eres un gran solucionador de problemas!", emoji: "🔑" },
+      { en: "Keep your dreams alive and reach for the stars!", es: "¡Mantén vivos tus sueños y alcanza las estrellas!", emoji: "🌌" },
+      { en: "Respect elders, teachers, and classmates!", es: "¡Respeta a los mayores, a los profes y a tus compañeros!", emoji: "🙌" },
+      { en: "Today I will try my hardest and have fun!", es: "¡Hoy daré mi mayor esfuerzo y me divertiré!", emoji: "⚽" },
+      { en: "Small hands can do big things!", es: "¡Las manos pequeñas pueden hacer grandes cosas!", emoji: "👐" },
+      { en: "Be cheerful and spread good energy!", es: "¡Sé alegre y comparte buena energía!", emoji: "🌞" },
+      { en: "Knowledge is a superpower nobody can take away!", es: "¡El conocimiento es un superpoder que nadie puede quitarte!", emoji: "🦸‍♀️" },
+      { en: "Forgive easily and love generously!", es: "¡Perdona fácilmente y ama con generosidad!", emoji: "🕊️" },
+      { en: "You are doing better than you think!", es: "¡Lo estás haciendo mejor de lo que crees!", emoji: "🌟" },
+      { en: "Let's make today a masterpiece!", es: "¡Hagamos de hoy una obra maestra!", emoji: "🖼️" },
+      { en: "Patience and effort bring sweet rewards!", es: "¡La paciencia y el esfuerzo traen dulces recompensas!", emoji: "🍯" },
+      { en: "Be a good friend to yourself and others!", es: "¡Sé un buen amigo contigo mismo y con los demás!", emoji: "💛" },
+      { en: "Every day you learn a little more!", es: "¡Cada día aprendes un poquito más!", emoji: "📚" },
+      { en: "Stand tall and be proud of your roots!", es: "¡Mantente firme y siéntete orgulloso de tus raíces!", emoji: "🌳" },
+      { en: "Your kindness makes our school bloom!", es: "¡Tu amabilidad hace florecer nuestra escuela!", emoji: "🌸" },
+      { en: "Open your mind to new adventures in class!", es: "¡Abre tu mente a nuevas aventuras en clase!", emoji: "🎒" },
+      { en: "Say 'I will try' instead of 'I can't'!", es: "¡Di 'Lo intentaré' en lugar de 'No puedo'!", emoji: "💬" },
+      { en: "You are an inspiration to others!", es: "¡Eres una inspiración para los demás!", emoji: "🕯️" },
+      { en: "Happiness is learning with good friends!", es: "¡La felicidad es aprender con buenos amigos!", emoji: "🎈" },
+      { en: "Stay humble, work hard, be kind!", es: "¡Sé humilde, trabaja duro y sé amable!", emoji: "🌻" },
+      { en: "Your effort is what makes you shine!", es: "¡Tu esfuerzo es lo que te hace brillar!", emoji: "💫" },
+      { en: "Always look on the bright side of life!", es: "¡Mira siempre el lado luminoso de la vida!", emoji: "☀️" },
+      { en: "You are clever, creative, and caring!", es: "¡Eres listo, creativo y cariñoso!", emoji: "🎨" },
+      { en: "Good listeners become great leaders!", es: "¡Los buenos oyentes se convierten en grandes líderes!", emoji: "👑" },
+      { en: "Cherish your friends and help them grow!", es: "¡Valora a tus amigos y ayúdalos a crecer!", emoji: "🌱" },
+      { en: "Today is another chance to be awesome!", es: "¡Hoy es otra oportunidad para ser genial!", emoji: "🚀" },
+      { en: "Be grateful for the sun, the rain, and the earth!", es: "¡Agradece por el sol, la lluvia y la tierra!", emoji: "🌦️" },
+      { en: "You have everything you need to succeed!", es: "¡Tienes todo lo que necesitas para triunfar!", emoji: "🎒" },
+      { en: "A warm 'Good morning' brightens any day!", es: "¡Un cálido 'Buenos días' alegra cualquier día!", emoji: "👋" },
+      { en: "Keep your heart pure and your mind curious!", es: "¡Mantén tu corazón puro y tu mente curiosa!", emoji: "💎" },
+      { en: "Never stop asking 'Why?' and 'How?'!", es: "¡Nunca dejes de preguntar '¿Por qué?' y '¿Cómo?'!", emoji: "❓" },
+      { en: "You are a wonderful part of this team!", es: "¡Eres una parte maravillosa de este equipo!", emoji: "🤝" },
+      { en: "Courage doesn't mean no fear, it means trying anyway!", es: "¡Valentía no es no tener miedo, es intentarlo igual!", emoji: "🦁" },
+      { en: "Spread love wherever you go!", es: "¡Esparce amor a dondequiera que vayas!", emoji: "❤️" },
+      { en: "Great readers become great thinkers!", es: "¡Los grandes lectores se vuelven grandes pensadores!", emoji: "🧠" },
+      { en: "Be thankful for your teachers and family!", es: "¡Sé agradecido con tus profes y tu familia!", emoji: "💐" },
+      { en: "Every sunrise brings new opportunities!", es: "¡Cada amanecer trae nuevas oportunidades!", emoji: "🌅" },
+      { en: "You are capable of solving tough puzzles!", es: "¡Eres capaz de resolver acertijos difíciles!", emoji: "🧩" },
+      { en: "Let kindness be your daily habit!", es: "¡Haz de la amabilidad tu hábito diario!", emoji: "🌼" },
+      { en: "Your future is as bright as your dreams!", es: "¡Tu futuro es tan brillante como tus sueños!", emoji: "🌠" },
+      { en: "Play fair, share toys, and include everyone!", es: "¡Juega limpio, comparte y incluye a todos!", emoji: "⚽" },
+      { en: "You are a shining star in our countryside!", es: "¡Eres una estrella brillante en nuestro campo!", emoji: "⭐" },
+      { en: "Learning is a treasure that follows you everywhere!", es: "¡Aprender es un tesoro que te sigue a todas partes!", emoji: "🧳" },
+      { en: "Be strong, be gentle, be kind!", es: "¡Sé fuerte, sé gentil, sé amable!", emoji: "🐻" },
+      { en: "Today we learn, laugh, and grow together!", es: "¡Hoy aprendemos, reímos y crecemos juntos!", emoji: "😄" },
+      { en: "Your positive attitude changes everything!", es: "¡Tu actitud positiva lo cambia todo!", emoji: "🌈" },
+      { en: "Take pride in neat and careful work!", es: "¡Siéntete orgulloso de hacer un trabajo limpio y cuidadoso!", emoji: "📝" },
+      { en: "You are full of wonderful talents!", es: "¡Estás lleno de maravillosos talentos!", emoji: "🎶" },
+      { en: "Help protect our birds, trees, and rivers!", es: "¡Ayuda a proteger nuestras aves, árboles y ríos!", emoji: "🦜" },
+      { en: "Believe in the magic of learning!", es: "¡Cree en la magia de aprender!", emoji: "🪄" },
+      { en: "Every day is a chance to help someone!", es: "¡Cada día es una oportunidad para ayudar a alguien!", emoji: "🆘" },
+      { en: "Stay curious, stay kind, stay happy!", es: "¡Mantente curioso, amable y feliz!", emoji: "😊" },
+      { en: "You can reach any goal with dedication!", es: "¡Puedes alcanzar cualquier meta con dedicación!", emoji: "🎯" },
+      { en: "Thank you for bringing your energy to class!", es: "¡Gracias por traer tu linda energía a clase!", emoji: "⚡" },
+      { en: "A little patience solves big problems!", es: "¡Un poco de paciencia resuelve grandes problemas!", emoji: "🐢" },
+      { en: "You are brave enough to speak and share!", es: "¡Eres lo bastante valiente para hablar y compartir!", emoji: "🎙️" },
+      { en: "Make today so awesome that yesterday gets jealous!", es: "¡Haz que hoy sea tan genial que ayer sienta envidia!", emoji: "😎" },
+      { en: "Kindness makes everyone feel at home!", es: "¡La amabilidad hace que todos se sientan en casa!", emoji: "🏠" },
+      { en: "Keep learning, keep growing, keep shining!", es: "¡Sigue aprendiendo, creciendo y brillando!", emoji: "🌟" },
+      { en: "Your honesty builds trust with friends!", es: "¡Tu honestidad construye confianza con tus amigos!", emoji: "🤝" },
+      { en: "Today is a great day to practice English!", es: "¡Hoy es un gran día para practicar inglés!", emoji: "🇬🇧" },
+      { en: "Never underestimate the power of a kind word!", es: "¡Nunca subestimes el poder de una palabra amable!", emoji: "💌" },
+      { en: "You are smart, creative, and unstoppable!", es: "¡Eres inteligente, creativo e imparable!", emoji: "🚀" },
+      { en: "Enjoy the journey of learning every day!", es: "¡Disfruta el viaje de aprender cada día!", emoji: "🚂" },
+      { en: "Be a good steward of our beautiful earth!", es: "¡Sé un buen guardián de nuestra hermosa tierra!", emoji: "🌎" },
+      { en: "Your smile is a gift to the whole class!", es: "¡Tu sonrisa es un regalo para toda la clase!", emoji: "🎁" },
+      { en: "With effort and joy, anything is possible!", es: "¡Con esfuerzo y alegría, todo es posible!", emoji: "✨" },
+      { en: "We did it! Look how much we learned this year!", es: "¡Lo logramos! ¡Mira cuánto aprendimos este año!", emoji: "🎓" }
+    ];
+
+    // =========================================================================
+    // 2. DATOS DEL CALENDARIO ESCOLAR 2027 (COLOMBIA - CALENDARIO A)
+    // =========================================================================
+    const ENGLISH_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const SPANISH_DAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+    const ENGLISH_MONTHS = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const ENGLISH_MONTHS_SHORT = [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+    const SPANISH_MONTHS = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+    const SPANISH_MONTHS_CAP = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    // Festivos oficiales de Colombia en 2027 (YYYY-MM-DD)
+    const COLOMBIA_HOLIDAYS_2027 = {
+      "2027-01-01": { en: "New Year's Day", es: "Año Nuevo" },
+      "2027-01-11": { en: "Epiphany (Three Kings' Day)", es: "Día de los Reyes Magos" },
+      "2027-03-22": { en: "Saint Joseph's Day", es: "Día de San José" },
+      "2027-03-25": { en: "Holy Thursday", es: "Jueves Santo" },
+      "2027-03-26": { en: "Good Friday", es: "Viernes Santo" },
+      "2027-05-01": { en: "Labor Day", es: "Día del Trabajo" },
+      "2027-05-10": { en: "Ascension Day", es: "Día de la Ascensión" },
+      "2027-05-31": { en: "Corpus Christi", es: "Corpus Christi" },
+      "2027-06-07": { en: "Sacred Heart Day", es: "Sagrado Corazón de Jesús" },
+      "2027-07-05": { en: "Saint Peter and Saint Paul", es: "San Pedro y San Pablo" },
+      "2027-07-20": { en: "Colombia Independence Day", es: "Día de la Independencia de Colombia" },
+      "2027-08-07": { en: "Battle of Boyacá", es: "Batalla de Boyacá" },
+      "2027-08-16": { en: "Assumption Day", es: "La Asunción de la Virgen" },
+      "2027-10-18": { en: "Columbus Day / Diversity Day", es: "Día de la Raza y la Diversidad" },
+      "2027-11-01": { en: "All Saints' Day", es: "Día de Todos los Santos" },
+      "2027-11-15": { en: "Cartagena Independence Day", es: "Independencia de Cartagena" },
+      "2027-12-08": { en: "Immaculate Conception", es: "Inmaculada Concepción" },
+      "2027-12-25": { en: "Christmas Day", es: "Navidad" }
+    };
+
+    // Estado de la aplicación
+    let state = {
+      selectedDate: new Date(2027, 0, 25), // Inicio oficial de clases: Lunes 25 de enero de 2027
+      calendarMonth: 0, // Enero 2027
+      dateFormat: 'full', // 'full' | 'short'
+      calendarMode: 'colombia', // 'colombia' (40 semanas oficiales) | 'weekdays' (Todos Lun-Vie 2027)
+      customQuoteIndex: null, // Si la docente presiona "Otra frase"
+      speechRate: 0.85, // Velocidad clara y pausada para primaria
+      availableEnglishVoices: [], // Voces en inglés ordenadas (femeninas primero)
+      selectedVoiceURI: localStorage.getItem('edb2027_selected_voice_uri') || ''
+    };
+
+    // Mapa precalculado de días de 2027 con semana académica e índice único de frase
+    let year2027Metadata = {};
+
+    // =========================================================================
+    // 3. UTILIDADES DE FECHAS Y CONSTRUCCIÓN DEL CALENDARIO 2027
+    // =========================================================================
+    function toDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getOrdinalSuffix(day) {
+      if (day >= 11 && day <= 13) return 'th';
+      switch (day % 10) {
+        case 1: return 'st';
+        case 2: return 'nd';
+        case 3: return 'rd';
+        default: return 'th';
+      }
+    }
+
+    function formatEnglishDate(date, format = 'full') {
+      const dayName = ENGLISH_DAYS[date.getDay()];
+      const dayNum = date.getDate();
+      const year = date.getFullYear();
+
+      if (format === 'short') {
+        const monthShort = ENGLISH_MONTHS_SHORT[date.getMonth()];
+        return `${dayName}, ${monthShort} ${dayNum}, ${year}`;
+      }
+
+      const monthFull = ENGLISH_MONTHS[date.getMonth()];
+      return `${dayName}, ${monthFull} ${dayNum}${getOrdinalSuffix(dayNum)}, ${year}`;
+    }
+
+    function formatSpanishDate(date) {
+      const dayName = SPANISH_DAYS[date.getDay()];
+      const dayNum = date.getDate();
+      const monthName = SPANISH_MONTHS[date.getMonth()];
+      const year = date.getFullYear();
+      return `${dayName}, ${dayNum} de ${monthName} de ${year}`;
+    }
+
+    function isNavigableDay(meta) {
+      if (!meta) return false;
+      if (state.calendarMode === 'weekdays') {
+        return !meta.isWeekend;
+      }
+      return meta.status === 'class';
+    }
+
+    function build2027CalendarData() {
+      year2027Metadata = {};
+      let currentWeek = 0;
+      let officialClassCounter = 0;
+      let weekdayCounter = 0;
+      let dayOfYear = 0;
+
+      const cursor = new Date(2027, 0, 1);
+      while (cursor.getFullYear() === 2027) {
+        const key = toDateKey(cursor);
+        const dow = cursor.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+        const isWeekend = (dow === 0 || dow === 6);
+        const holiday = COLOMBIA_HOLIDAYS_2027[key] || null;
+
+        // Verificar si está dentro de las 40 semanas lectivas oficiales (25 ene - 26 nov)
+        const isBeforeStart = key < '2027-01-25';
+        const isAfterEnd = key > '2027-11-26';
+        const isHolyWeek = (key >= '2027-03-22' && key <= '2027-03-28');
+        const isMidYearVacation = (key >= '2027-06-21' && key <= '2027-07-04');
+        const isOctoberRecess = (key >= '2027-10-11' && key <= '2027-10-17');
+        const isRecessPeriod = isBeforeStart || isAfterEnd || isHolyWeek || isMidYearVacation || isOctoberRecess;
+
+        // Incrementar semana académica cada lunes de periodo lectivo
+        if (dow === 1 && !isRecessPeriod) {
+          currentWeek += 1;
+        }
+
+        let status = 'class';
+        let statusLabelEs = 'Día de clase';
+        let statusLabelEn = 'School Day';
+        let weekNumber = !isRecessPeriod ? currentWeek : null;
+
+        if (holiday) {
+          status = 'holiday';
+          statusLabelEs = `Festivo: ${holiday.es}`;
+          statusLabelEn = `Holiday: ${holiday.en}`;
+        } else if (isWeekend) {
+          status = 'weekend';
+          statusLabelEs = 'Fin de semana';
+          statusLabelEn = 'Weekend';
+        } else if (isHolyWeek) {
+          status = 'recess';
+          statusLabelEs = 'Receso de Semana Santa';
+          statusLabelEn = 'Holy Week Break';
+        } else if (isMidYearVacation) {
+          status = 'vacation';
+          statusLabelEs = 'Vacaciones de mitad de año';
+          statusLabelEn = 'Mid-Year Vacation';
+        } else if (isOctoberRecess) {
+          status = 'recess';
+          statusLabelEs = 'Semana de receso escolar';
+          statusLabelEn = 'October School Break';
+        } else if (isBeforeStart) {
+          status = 'recess';
+          statusLabelEs = 'Antes del inicio de clases';
+          statusLabelEn = 'Before School Year Starts';
+        } else if (isAfterEnd) {
+          status = 'vacation';
+          statusLabelEs = 'Vacaciones de fin de año';
+          statusLabelEn = 'End-of-Year Vacation';
+        }
+
+        // Asignar índice único de frase motivacional sin repetición durante el año
+        let officialQuoteIdx = dayOfYear % MOTIVATIONAL_QUOTES.length;
+        if (status === 'class') {
+          officialQuoteIdx = officialClassCounter % MOTIVATIONAL_QUOTES.length;
+          officialClassCounter += 1;
+        }
+
+        let flexibleQuoteIdx = dayOfYear % MOTIVATIONAL_QUOTES.length;
+        if (!isWeekend) {
+          flexibleQuoteIdx = weekdayCounter % MOTIVATIONAL_QUOTES.length;
+          weekdayCounter += 1;
+        }
+
+        year2027Metadata[key] = {
+          key,
+          isWeekend,
+          holiday,
+          status,
+          statusLabelEs,
+          statusLabelEn,
+          weekNumber,
+          officialQuoteIdx,
+          flexibleQuoteIdx
+        };
+
+        dayOfYear += 1;
+        cursor.setDate(cursor.getDate() + 1);
+      }
+    }
+
+    // =========================================================================
+    // 4. SÍNTESIS DE VOZ (PRIORIZACIÓN FEMENINA Y SELECTOR DE VOZ)
+    // =========================================================================
+    const FEMALE_VOICE_KEYWORDS = [
+      'aria', 'jenny', 'google us english', 'zira', 'samantha', 'nicky',
+      'ava', 'allison', 'emma', 'amy', 'libby', 'sonia', 'karen',
+      'victoria', 'hazel', 'susan', 'moira', 'tessa', 'fiona', 'serena',
+      'catherine', 'claire', 'ellen', 'kate', 'stephanie', 'joanna',
+      'kendra', 'kimberly', 'salli', 'ivy', 'female', 'woman', 'girl'
+    ];
+
+    const MALE_VOICE_KEYWORDS = [
+      'david', 'mark', 'daniel', 'guy', 'ryan', 'george', 'james',
+      'richard', 'arthur', 'oliver', 'liam', 'thomas', 'christopher',
+      'eric', 'steffan', 'andrew', 'brian', 'roger', 'lee', 'male', 'man', 'boy'
+    ];
+
+    // Evalúa qué tan recomendable y femenina es una voz en inglés
+    function scoreEnglishVoice(voice) {
+      const nameLower = (voice.name || '').toLowerCase();
+      const langLower = (voice.lang || '').toLowerCase();
+
+      const isMale = MALE_VOICE_KEYWORDS.some(k => nameLower.includes(k));
+      const isFemale = !isMale && FEMALE_VOICE_KEYWORDS.some(k => nameLower.includes(k));
+      const isNaturalOrNeural = nameLower.includes('natural') || nameLower.includes('neural') || nameLower.includes('online');
+      const isGoogle = nameLower.includes('google');
+      const isUS = langLower === 'en-us' || langLower === 'en_us';
+
+      let score = 0;
+
+      if (isFemale) {
+        score += 100; // Máxima prioridad a voces femeninas
+      } else if (!isMale) {
+        score += 45; // Voces neutras o sin género explícito (en Android suelen ser femeninas por defecto)
+      } else {
+        score -= 50; // Voces masculinas al final
+      }
+
+      if (isNaturalOrNeural) score += 35;
+      if (isGoogle) score += 25;
+      if (nameLower.includes('aria') || nameLower.includes('jenny') || nameLower.includes('samantha') || nameLower.includes('zira')) {
+        score += 20;
+      }
+      if (isUS) score += 10;
+
+      return { score, isRecommendedFemale: isFemale || (!isMale && (isGoogle || isNaturalOrNeural)) };
+    }
+
+    function loadAndRankEnglishVoices() {
+      if (!('speechSynthesis' in window)) return;
+
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      if (allVoices.length === 0) return;
+
+      // Filtrar voces en inglés (en-US, en-GB, en-AU, en-CA, en-*)
+      const englishVoices = allVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const warningBox = document.getElementById('no-english-voice-warning');
+      const selectEl = document.getElementById('voice-select');
+
+      if (englishVoices.length === 0) {
+        state.availableEnglishVoices = [];
+        if (warningBox) warningBox.classList.remove('hidden');
+        if (selectEl) {
+          selectEl.innerHTML = '<option value="">Voz predeterminada del navegador (sin paquete en-US)</option>';
+        }
+        return;
+      }
+
+      if (warningBox) warningBox.classList.add('hidden');
+
+      // Ordenar dando prioridad a voces femeninas naturales
+      const ranked = englishVoices
+        .map(v => {
+          const { score, isRecommendedFemale } = scoreEnglishVoice(v);
+          return { voice: v, score, isRecommendedFemale };
+        })
+        .sort((a, b) => b.score - a.score || a.voice.name.localeCompare(b.voice.name));
+
+      state.availableEnglishVoices = ranked;
+
+      // Poblar selector desplegable en la interfaz
+      if (selectEl) {
+        selectEl.innerHTML = '';
+        ranked.forEach((item) => {
+          const opt = document.createElement('option');
+          opt.value = item.voice.voiceURI;
+          const starPrefix = item.isRecommendedFemale ? '⭐ ' : '';
+          // Limpiar etiquetas técnicas largas para que sea fácil de leer por las profes
+          const cleanName = item.voice.name.replace('Microsoft ', '').replace(' Online (Natural)', ' (Natural)');
+          opt.textContent = `${starPrefix}${cleanName} [${item.voice.lang}]`;
+          selectEl.appendChild(opt);
+        });
+
+        // Restaurar voz guardada en localStorage si sigue disponible, o elegir la #1 femenina
+        const savedExists = ranked.some(r => r.voice.voiceURI === state.selectedVoiceURI);
+        if (savedExists) {
+          selectEl.value = state.selectedVoiceURI;
+        } else {
+          state.selectedVoiceURI = ranked[0].voice.voiceURI;
+          selectEl.value = state.selectedVoiceURI;
+        }
+      }
+    }
+
+    function handleVoiceSelectionChange() {
+      const selectEl = document.getElementById('voice-select');
+      if (!selectEl) return;
+      state.selectedVoiceURI = selectEl.value;
+      try {
+        localStorage.setItem('edb2027_selected_voice_uri', state.selectedVoiceURI);
+      } catch (e) {
+        // Ignorar si el almacenamiento local está bloqueado
+      }
+      testSelectedVoice();
+    }
+
+    function testSelectedVoice() {
+      speakEnglishText("Hello! Ready for English class?");
+      showToast('Probando voz: "Hello! Ready for English class?"', '👩‍🏫');
+    }
+
+    function speakEnglishText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta audio automático, ¡pero pueden leerlo juntos!', '📢');
+        return;
+      }
+
+      try {
+        // Asegurar que las voces estén cargadas en Android/Chrome
+        if (state.availableEnglishVoices.length === 0) {
+          loadAndRankEnglishVoices();
+        }
+
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = state.speechRate;
+        utterance.pitch = 1.06; // Tono cálido y claro para niños de primaria
+
+        // Usar la voz elegida en el selector o la mejor femenina disponible
+        let chosenVoice = null;
+        if (state.availableEnglishVoices.length > 0) {
+          const match = state.availableEnglishVoices.find(r => r.voice.voiceURI === state.selectedVoiceURI);
+          chosenVoice = match ? match.voice : state.availableEnglishVoices[0].voice;
+        } else {
+          const fallbackVoices = window.speechSynthesis.getVoices() || [];
+          chosenVoice = fallbackVoices.find(v => (v.lang || '').toLowerCase().startsWith('en'));
+        }
+
+        if (chosenVoice) {
+          utterance.voice = chosenVoice;
+          utterance.lang = chosenVoice.lang || 'en-US';
+        }
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.error('Error al reproducir voz:', err);
+        showToast('No se pudo reproducir el audio en este dispositivo.', '🔇');
+      }
+    }
+
+    function speakCurrentDate() {
+      const text = formatEnglishDate(state.selectedDate, state.dateFormat);
+      speakEnglishText(text);
+      showToast(`Pronunciando: "${text}"`, '🔊');
+    }
+
+    function speakCurrentQuote() {
+      const quote = getCurrentQuote();
+      speakEnglishText(quote.en);
+      showToast(`Pronunciando mensaje en inglés...`, '🔊');
+    }
+
+    function toggleSlowSpeech() {
+      if (state.speechRate === 0.85) {
+        state.speechRate = 0.68;
+        document.getElementById('speed-label').textContent = 'Muy lenta (Repetición)';
+        showToast('Velocidad de voz: Muy lenta para repetir palabra por palabra', '🐢');
+      } else if (state.speechRate === 0.68) {
+        state.speechRate = 1.0;
+        document.getElementById('speed-label').textContent = 'Normal';
+        showToast('Velocidad de voz: Normal', '🐇');
+      } else {
+        state.speechRate = 0.85;
+        document.getElementById('speed-label').textContent = 'Pausada (Primaria)';
+        showToast('Velocidad de voz: Pausada ideal para primaria', '⭐');
+      }
+    }
+
+    // Cargar voces cuando estén listas + reintentos suaves para Android/Chrome
+    if ('speechSynthesis' in window) {
+      loadAndRankEnglishVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        loadAndRankEnglishVoices();
+      };
+      setTimeout(loadAndRankEnglishVoices, 350);
+      setTimeout(loadAndRankEnglishVoices, 1200);
+    }
+
+    // =========================================================================
+    // 5. CONTROL DE NAVEGACIÓN Y ACCIONES DE LA PIZARRA
+    // =========================================================================
+    function getCurrentQuote() {
+      if (state.customQuoteIndex !== null) {
+        return {
+          ...MOTIVATIONAL_QUOTES[state.customQuoteIndex],
+          index: state.customQuoteIndex + 1
+        };
+      }
+      const key = toDateKey(state.selectedDate);
+      const meta = year2027Metadata[key];
+      const idx = state.calendarMode === 'colombia' ? meta.officialQuoteIdx : meta.flexibleQuoteIdx;
+      return {
+        ...MOTIVATIONAL_QUOTES[idx],
+        index: idx + 1
+      };
+    }
+
+    function selectDate(newDate, syncCalendarMonth = true) {
+      state.selectedDate = new Date(2027, newDate.getMonth(), newDate.getDate());
+      state.customQuoteIndex = null; // Restaurar la frase asignada única de ese día
+      if (syncCalendarMonth) {
+        state.calendarMonth = state.selectedDate.getMonth();
+      }
+      renderAll();
+    }
+
+    function navigateClassDay(direction) {
+      let cursor = new Date(state.selectedDate);
+      for (let i = 0; i < 366; i++) {
+        cursor.setDate(cursor.getDate() + direction);
+        if (cursor.getFullYear() !== 2027) {
+          showToast(
+            direction > 0
+              ? '¡Llegaste al final del calendario 2027!'
+              : '¡Estás en el inicio del calendario 2027!',
+            '📅'
+          );
+          return;
+        }
+        const meta = year2027Metadata[toDateKey(cursor)];
+        if (meta && isNavigableDay(meta)) {
+          selectDate(cursor, true);
+          return;
+        }
+      }
+    }
+
+    function goToStartOrToday() {
+      const realNow = new Date();
+      if (realNow.getFullYear() === 2027) {
+        selectDate(realNow, true);
+        showToast('Mostrando la fecha de hoy en 2027', '📅');
+      } else {
+        selectDate(new Date(2027, 0, 25), true);
+        showToast('Inicio de clases 2027: Lunes 25 de enero', '🎒');
+      }
+    }
+
+    function setDateFormat(fmt) {
+      state.dateFormat = fmt;
+      const btnFull = document.getElementById('btn-format-full');
+      const btnShort = document.getElementById('btn-format-short');
+
+      if (fmt === 'full') {
+        btnFull.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-500 text-white shadow';
+        btnShort.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:text-slate-900';
+      } else {
+        btnShort.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-500 text-white shadow';
+        btnFull.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-600 hover:text-slate-900';
+      }
+      renderBoard();
+    }
+
+    function setCalendarMode(mode) {
+      state.calendarMode = mode;
+      const btnCol = document.getElementById('mode-colombia-btn');
+      const btnWeek = document.getElementById('mode-allweekdays-btn');
+      const infoBox = document.getElementById('calendar-mode-info');
+
+      if (mode === 'colombia') {
+        btnCol.className = 'px-3 py-2 rounded-xl text-xs font-extrabold transition bg-emerald-600 text-white shadow';
+        btnWeek.className = 'px-3 py-2 rounded-xl text-xs font-extrabold transition text-emerald-900 hover:bg-emerald-100';
+        infoBox.innerHTML = `<span>ℹ️</span><span>Mostrando las <strong>40 semanas lectivas</strong> (Calendario A Colombia: 25 ene – 26 nov) con recesos y festivos oficiales.</span>`;
+      } else {
+        btnWeek.className = 'px-3 py-2 rounded-xl text-xs font-extrabold transition bg-emerald-600 text-white shadow';
+        btnCol.className = 'px-3 py-2 rounded-xl text-xs font-extrabold transition text-emerald-900 hover:bg-emerald-100';
+        infoBox.innerHTML = `<span>🔓</span><span><strong>Modo Flexible activo:</strong> Todos los días de lunes a viernes de 2027 están habilitados para escuelas con calendario ajustado.</span>`;
+      }
+      renderAll();
+    }
+
+    function pickRandomQuote() {
+      let nextIdx;
+      const currentQuote = getCurrentQuote();
+      do {
+        nextIdx = Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length);
+      } while (nextIdx === currentQuote.index - 1 && MOTIVATIONAL_QUOTES.length > 1);
+
+      state.customQuoteIndex = nextIdx;
+      renderBoard();
+      showToast('¡Nueva frase motivacional lista para el tablero!', '🎲');
+    }
+
+    function copyBoardText() {
+      const enDate = formatEnglishDate(state.selectedDate, state.dateFormat);
+      const esDate = formatSpanishDate(state.selectedDate);
+      const quote = getCurrentQuote();
+
+      const textToCopy =
+`📅 *English Daily Board 2027*
+🇬🇧 *Date:* ${enDate}
+🇨🇴 (${esDate})
+
+${quote.emoji} *Message of the Day:*
+"${quote.en}"
+_"${quote.es}"_`;
+
+      // Uso seguro de textarea temporal + document.execCommand('copy') para máxima compatibilidad en iframes
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('¡Copiado! Ya puedes pegarlo en WhatsApp o tu planeador', '📋');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente.', '⚠️');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function toggleProjectorMode(open) {
+      const modal = document.getElementById('projector-modal');
+      if (open) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Selectores rápidos de Mes y Día
+    function populateDaySelect() {
+      const month = parseInt(document.getElementById('month-select').value, 10);
+      const daySelect = document.getElementById('day-select');
+      const daysInMonth = new Date(2027, month + 1, 0).getDate();
+      const currentDay = state.selectedDate.getDate();
+
+      daySelect.innerHTML = '';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const tempDate = new Date(2027, month, d);
+        const dayShortEs = SPANISH_DAYS[tempDate.getDay()].slice(0, 3);
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `${d} (${dayShortEs})`;
+        if (d === Math.min(currentDay, daysInMonth)) {
+          opt.selected = true;
+        }
+        daySelect.appendChild(opt);
+      }
+    }
+
+    function handleQuickMonthChange() {
+      populateDaySelect();
+      const month = parseInt(document.getElementById('month-select').value, 10);
+      const day = parseInt(document.getElementById('day-select').value, 10);
+      selectDate(new Date(2027, month, day), true);
+    }
+
+    function handleQuickDayChange() {
+      const month = parseInt(document.getElementById('month-select').value, 10);
+      const day = parseInt(document.getElementById('day-select').value, 10);
+      selectDate(new Date(2027, month, day), true);
+    }
+
+    function changeCalendarMonth(delta) {
+      let next = state.calendarMonth + delta;
+      if (next < 0) next = 11;
+      if (next > 11) next = 0;
+      state.calendarMonth = next;
+      renderCalendar();
+    }
+
+    // =========================================================================
+    // 6. RENDERIZADO DE LA PIZARRA, CALENDARIO Y VOCABULARIO
+    // =========================================================================
+    function renderBoard() {
+      const key = toDateKey(state.selectedDate);
+      const meta = year2027Metadata[key];
+      const quote = getCurrentQuote();
+
+      const primaryEnDate = formatEnglishDate(state.selectedDate, state.dateFormat);
+      const secondaryEnDate = formatEnglishDate(state.selectedDate, state.dateFormat === 'full' ? 'short' : 'full');
+      const esDate = formatSpanishDate(state.selectedDate);
+
+      // Actualizar selectores rápidos
+      document.getElementById('month-select').value = state.selectedDate.getMonth();
+      populateDaySelect();
+      document.getElementById('day-select').value = state.selectedDate.getDate();
+
+      // Actualizar banner de estado del día
+      const statusBanner = document.getElementById('day-status-banner');
+      if (meta.status === 'class') {
+        statusBanner.innerHTML = `
+          <span class="bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full">
+            ✅ Día de Clase · Semana Académica #${meta.weekNumber}
+          </span>
+        `;
+      } else if (meta.status === 'holiday') {
+        statusBanner.innerHTML = `
+          <span class="bg-rose-100 text-rose-800 border border-rose-300 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full">
+            🎉 Festivo Oficial Colombia: ${meta.holiday.es} (${meta.holiday.en})
+          </span>
+        `;
+      } else if (meta.status === 'recess') {
+        statusBanner.innerHTML = `
+          <span class="bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full">
+            🏖️ ${meta.statusLabelEs} · ${meta.statusLabelEn}
+          </span>
+        `;
+      } else {
+        statusBanner.innerHTML = `
+          <span class="bg-slate-200 text-slate-700 border border-slate-300 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full">
+            🏡 ${meta.statusLabelEs} · ${meta.statusLabelEn}
+          </span>
+        `;
+      }
+
+      // Actualizar Pizarra Principal
+      document.getElementById('board-english-date').textContent = primaryEnDate;
+      document.getElementById('board-alt-format').textContent =
+        state.dateFormat === 'full'
+          ? `Formato corto para tablero: ${secondaryEnDate}`
+          : `Formato completo: ${secondaryEnDate}`;
+
+      const weekText = meta.weekNumber ? ` · Semana Académica #${meta.weekNumber}` : '';
+      document.getElementById('board-spanish-context').textContent = `${esDate}${weekText}`;
+
+      document.getElementById('board-quote-emoji').textContent = quote.emoji;
+      document.getElementById('board-english-quote').textContent = `"${quote.en}"`;
+      document.getElementById('board-spanish-quote').innerHTML = `<span>🇨🇴</span> <span>"${quote.es}"</span>`;
+      document.getElementById('quote-number-badge').textContent = `Frase #${quote.index} de ${MOTIVATIONAL_QUOTES.length}`;
+
+      // Actualizar Vista de Proyector
+      document.getElementById('proj-english-date').textContent = primaryEnDate;
+      document.getElementById('proj-spanish-date').textContent = `${esDate}${weekText}`;
+      document.getElementById('proj-week-badge').textContent = meta.weekNumber ? `Semana #${meta.weekNumber}` : meta.statusLabelEs;
+      document.getElementById('proj-quote-emoji').textContent = quote.emoji;
+      document.getElementById('proj-english-quote').textContent = `"${quote.en}"`;
+      document.getElementById('proj-spanish-quote').textContent = `"${quote.es}"`;
+    }
+
+    function renderCalendar() {
+      const m = state.calendarMonth;
+      document.getElementById('cal-month-title').textContent = `${SPANISH_MONTHS_CAP[m]} 2027 · ${ENGLISH_MONTHS[m]} 2027`;
+
+      // Pestañas de meses
+      const tabsContainer = document.getElementById('month-tabs');
+      tabsContainer.innerHTML = '';
+      for (let i = 0; i < 12; i++) {
+        const btn = document.createElement('button');
+        const isCurrentCalMonth = (i === m);
+        btn.className = isCurrentCalMonth
+          ? 'py-1.5 px-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow'
+          : 'py-1.5 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 transition';
+        btn.textContent = SPANISH_MONTHS_CAP[i].slice(0, 3);
+        btn.onclick = () => {
+          state.calendarMonth = i;
+          renderCalendar();
+        };
+        tabsContainer.appendChild(btn);
+      }
+
+      // Cuadrícula de días
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      const firstDayOfMonth = new Date(2027, m, 1).getDay(); // 0 Dom .. 6 Sáb
+      // Ajustar para que la semana empiece en Lunes (0 Lun .. 6 Dom)
+      const startOffset = (firstDayOfMonth === 0) ? 6 : firstDayOfMonth - 1;
+      const daysInMonth = new Date(2027, m + 1, 0).getDate();
+      const selectedKey = toDateKey(state.selectedDate);
+
+      // Celdas vacías iniciales
+      for (let empty = 0; empty < startOffset; empty++) {
+        const spacer = document.createElement('div');
+        spacer.className = 'h-14 sm:h-16 rounded-2xl bg-slate-50/50';
+        grid.appendChild(spacer);
+      }
+
+      // Celdas de cada día del mes
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(2027, m, d);
+        const key = toDateKey(dateObj);
+        const meta = year2027Metadata[key];
+        const isSelected = (key === selectedKey);
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.onclick = () => selectDate(dateObj, false);
+
+        let baseStyle = 'h-14 sm:h-16 rounded-2xl p-1 sm:p-1.5 flex flex-col items-center justify-between border-2 transition btn-bounce relative ';
+        let badgeHtml = '';
+
+        if (isSelected) {
+          baseStyle += 'bg-sky-500 border-sky-700 text-white shadow-md ring-2 ring-yellow-300';
+          badgeHtml = `<span class="text-[9px] sm:text-[10px] font-extrabold bg-yellow-300 text-slate-900 px-1.5 rounded-full leading-tight">Hoy/Ver</span>`;
+        } else if (meta.status === 'holiday') {
+          baseStyle += 'bg-rose-50 border-rose-300 text-rose-800 hover:bg-rose-100';
+          badgeHtml = `<span class="text-[9px] font-extrabold text-rose-600 truncate max-w-full leading-tight" title="${meta.holiday.es}">🎉 Festivo</span>`;
+        } else if (meta.status === 'class') {
+          baseStyle += 'bg-emerald-50 border-emerald-300 text-emerald-950 hover:bg-emerald-100';
+          badgeHtml = `<span class="text-[9px] font-bold text-emerald-700 leading-tight">Sem ${meta.weekNumber}</span>`;
+        } else if (meta.status === 'recess' || meta.status === 'vacation') {
+          if (state.calendarMode === 'weekdays' && !meta.isWeekend) {
+            baseStyle += 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100';
+            badgeHtml = `<span class="text-[9px] font-bold text-amber-700 leading-tight">Flex</span>`;
+          } else {
+            baseStyle += 'bg-amber-50/80 border-amber-200 text-amber-800 hover:bg-amber-100';
+            badgeHtml = `<span class="text-[9px] font-semibold text-amber-600 leading-tight">Receso</span>`;
+          }
+        } else {
+          // Fin de semana
+          baseStyle += 'bg-slate-100 border-slate-200 text-slate-400 hover:bg-slate-200';
+          badgeHtml = `<span class="text-[9px] leading-tight">🏡</span>`;
+        }
+
+        cell.className = baseStyle;
+        cell.title = `${formatSpanishDate(dateObj)} - ${meta.statusLabelEs}`;
+        cell.innerHTML = `
+          <span class="font-kid font-bold text-sm sm:text-lg leading-none">${d}</span>
+          ${badgeHtml}
+        `;
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderVocabularyHelper() {
+      const daysContainer = document.getElementById('vocab-days-list');
+      const monthsContainer = document.getElementById('vocab-months-list');
+
+      // Días de Lunes a Domingo
+      const orderedDays = [1, 2, 3, 4, 5, 6, 0];
+      daysContainer.innerHTML = '';
+      orderedDays.forEach(idx => {
+        const en = ENGLISH_DAYS[idx];
+        const es = SPANISH_DAYS[idx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          speakEnglishText(en);
+          showToast(`${en} = ${es}`, '🔊');
+        };
+        btn.className = 'w-full flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50/70 hover:bg-amber-100 border border-amber-200 text-left transition btn-bounce';
+        btn.innerHTML = `
+          <span class="font-kid font-bold text-sm text-slate-800 flex items-center gap-1.5">
+            <span class="text-xs">🔊</span> ${en}
+          </span>
+          <span class="text-xs font-bold text-slate-500">${es}</span>
+        `;
+        daysContainer.appendChild(btn);
+      });
+
+      // Meses
+      monthsContainer.innerHTML = '';
+      ENGLISH_MONTHS.forEach((en, idx) => {
+        const es = SPANISH_MONTHS_CAP[idx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          speakEnglishText(en);
+          showToast(`${en} = ${es}`, '🔊');
+        };
+        btn.className = 'flex items-center justify-between px-2.5 py-2 rounded-xl bg-sky-50/80 hover:bg-sky-100 border border-sky-200 text-left transition btn-bounce';
+        btn.innerHTML = `
+          <span class="font-kid font-bold text-xs sm:text-sm text-sky-900 truncate">🔊 ${en}</span>
+          <span class="text-[11px] font-bold text-slate-500">${es.slice(0, 3)}</span>
+        `;
+        monthsContainer.appendChild(btn);
+      });
+    }
+
+    function renderAll() {
+      renderBoard();
+      renderCalendar();
+    }
+
+    // Toast amigable
+    let toastTimeout = null;
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 7. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      build2027CalendarData();
+      renderVocabularyHelper();
+
+      // Si hoy ya estamos en 2027, abrir la fecha de hoy; si no, abrir el inicio de clases 2027
+      const now = new Date();
+      if (now.getFullYear() === 2027) {
+        document.getElementById('btn-today-label').textContent = 'Ir a Hoy (2027)';
+        selectDate(now, true);
+      } else {
+        selectDate(new Date(2027, 0, 25), true);
+      }
+    });
+  </script>
+</body>
+</html>
